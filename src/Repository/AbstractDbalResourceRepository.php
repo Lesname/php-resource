@@ -49,22 +49,13 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      */
     abstract protected function getNoResourceWithIdClass(): string;
 
-    /** @deprecated use $db instead */
-    protected readonly Connection $connection;
-
     /**
      * @psalm-mutation-free
      */
     public function __construct(
         protected readonly Connection $db,
         protected readonly Hydrator $hydrator
-    ) {
-        /**
-         * @psalm-suppress DeprecatedProperty
-         * @phpstan-ignore property.deprecated
-         */
-        $this->connection = $db;
-    }
+    ) {}
 
     /**
      * @throws Exception
