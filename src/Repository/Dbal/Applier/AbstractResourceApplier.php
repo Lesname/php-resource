@@ -17,9 +17,6 @@ abstract class AbstractResourceApplier implements ResourceApplier
      */
     abstract protected function getFields(): array;
 
-    /**
-     * @psalm-suppress MixedArgumentTypeCoercion flatten ...
-     */
     #[Override]
     public function apply(QueryBuilder $builder): QueryBuilder
     {
