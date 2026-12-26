@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesResource\Set;
 
 use Override;
+use NoDiscard;
 use ArrayIterator;
 use IteratorAggregate;
 use Traversable;
@@ -34,6 +35,7 @@ final class ArrayResourceSet implements IteratorAggregate, ResourceSet
      * @return Traversable<int, T>
      */
     #[Override]
+    #[NoDiscard]
     public function getIterator(): Traversable
     {
         return new ArrayIterator($this->resources);
@@ -43,12 +45,14 @@ final class ArrayResourceSet implements IteratorAggregate, ResourceSet
      * @return array<int, T>
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): array
     {
         return $this->resources;
     }
 
     #[Override]
+    #[NoDiscard]
     public function count(): int
     {
         return $this->count;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesResource\Set;
 
 use Override;
+use NoDiscard;
 use Traversable;
 use IteratorAggregate;
 use LesValueObject\Collection\CollectionValueObject;
@@ -32,6 +33,7 @@ final class CollectionValueObjectResourceSet implements IteratorAggregate, Resou
      * @return Traversable<int, T>
      */
     #[Override]
+    #[NoDiscard]
     public function getIterator(): Traversable
     {
         return $this->collection;
@@ -41,12 +43,14 @@ final class CollectionValueObjectResourceSet implements IteratorAggregate, Resou
      * @return CollectionValueObject<T>
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): CollectionValueObject
     {
         return $this->collection;
     }
 
     #[Override]
+    #[NoDiscard]
     public function count(): int
     {
         return $this->count;

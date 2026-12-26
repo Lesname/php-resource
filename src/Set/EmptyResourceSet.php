@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesResource\Set;
 
 use Override;
+use NoDiscard;
 use Traversable;
 use EmptyIterator;
 use IteratorAggregate;
@@ -23,6 +24,7 @@ final class EmptyResourceSet implements IteratorAggregate, ResourceSet
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function getIterator(): Traversable
     {
         return new EmptyIterator();
@@ -32,6 +34,7 @@ final class EmptyResourceSet implements IteratorAggregate, ResourceSet
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function count(): int
     {
         return 0;
@@ -41,6 +44,7 @@ final class EmptyResourceSet implements IteratorAggregate, ResourceSet
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): mixed
     {
         return [];

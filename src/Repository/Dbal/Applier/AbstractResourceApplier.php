@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesResource\Repository\Dbal\Applier;
 
 use Override;
+use NoDiscard;
 use Doctrine\DBAL\Query\QueryBuilder;
 use LesDatabase\Query\Builder\Applier\SelectApplier;
 
@@ -15,6 +16,7 @@ abstract class AbstractResourceApplier implements ResourceApplier
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     abstract protected function getFields(): array;
 
     #[Override]
