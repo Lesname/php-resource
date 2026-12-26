@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesResource\Config;
 
+use NoDiscard;
 use LesResource\Identifier\Generator;
 
 final class ConfigProvider
@@ -18,6 +19,7 @@ final class ConfigProvider
     /**
      * @return array<string, mixed>
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesResource\Repository;
 
+use NoDiscard;
 use LesResource\Model\ResourceModel;
 use LesResource\Repository\Exception\NoResource;
 use LesResource\Set\ResourceSet;
@@ -21,6 +22,7 @@ interface ResourceRepository
     /**
      * @psalm-impure
      */
+    #[NoDiscard]
     public function exists(Identifier $id): bool;
 
     /**
@@ -30,6 +32,7 @@ interface ResourceRepository
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function getWithId(Identifier $id): ResourceModel;
 
     /**
@@ -37,6 +40,7 @@ interface ResourceRepository
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function getWithIds(Identifiers $ids): ResourceSet;
 
     /**
@@ -44,6 +48,7 @@ interface ResourceRepository
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function getByLastActivity(Paginate $paginate): ResourceSet;
 
     /**
@@ -51,5 +56,6 @@ interface ResourceRepository
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function getCurrentVersion(Identifier $id): int;
 }

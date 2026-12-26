@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesResource\Repository;
 
 use Override;
+use NoDiscard;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -33,6 +34,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     abstract protected function getResourceApplier(): ResourceApplier;
 
     /**
@@ -40,6 +42,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     abstract protected function getResourceModelClass(): string;
 
     /**
@@ -47,6 +50,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     abstract protected function getNoResourceWithIdClass(): string;
 
     /**
@@ -61,6 +65,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws Exception
      */
     #[Override]
+    #[NoDiscard]
     public function exists(Identifier $id): bool
     {
         $builder = $this->createBaseBuilder();
@@ -75,6 +80,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws JsonException
      */
     #[Override]
+    #[NoDiscard]
     public function getWithId(Identifier $id): ResourceModel
     {
         $builder = $this->createResourceBuilder();
@@ -93,6 +99,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws JsonException
      */
     #[Override]
+    #[NoDiscard]
     public function getWithIds(Identifiers $ids): ResourceSet
     {
         $builder = $this->createResourceBuilder();
@@ -124,6 +131,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws JsonException
      */
     #[Override]
+    #[NoDiscard]
     public function getByLastActivity(Paginate $paginate): ResourceSet
     {
         return $this->getResourceSetFromBuilder(
@@ -131,6 +139,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
         );
     }
 
+    #[NoDiscard]
     protected function getByLastActivityBuilder(Paginate $paginate, ?OrderDirection $direction = null): QueryBuilder
     {
         $builder = $this->createResourceBuilder();
@@ -150,6 +159,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws Exception
      */
     #[Override]
+    #[NoDiscard]
     public function getCurrentVersion(Identifier $id): int
     {
         $builder = $this->db->createQueryBuilder();
@@ -180,6 +190,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws NoResourceFromBuilder
      * @throws Exception
      */
+    #[NoDiscard]
     protected function getResourceFromBuilder(QueryBuilder $builder): ResourceModel
     {
         $associative = $builder->fetchAssociative();
@@ -197,6 +208,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws JsonException
      * @throws Exception
      */
+    #[NoDiscard]
     protected function getResourcesFromBuilder(QueryBuilder $builder): array
     {
         return array_map(
@@ -211,6 +223,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      * @throws JsonException
      * @throws Exception
      */
+    #[NoDiscard]
     protected function getResourceSetFromBuilder(QueryBuilder $builder): ResourceSet
     {
         $resources = $this->getResourcesFromBuilder($builder);
@@ -231,6 +244,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      *
      * @throws Exception
      */
+    #[NoDiscard]
     protected function getCountFromResultsBuilder(QueryBuilder $builder): int
     {
         $result = $this->buildCountBuilder($builder)->fetchOne();
@@ -250,6 +264,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
         return $result;
     }
 
+    #[NoDiscard]
     protected function buildCountBuilder(QueryBuilder $builder): QueryBuilder
     {
         $countBuilder = clone $builder;
@@ -267,6 +282,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
         return $countBuilder;
     }
 
+    #[NoDiscard]
     protected function createResourceBuilder(): QueryBuilder
     {
         $builder = $this->db->createQueryBuilder();
@@ -275,6 +291,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
         return $builder;
     }
 
+    #[NoDiscard]
     protected function createBaseBuilder(): QueryBuilder
     {
         $builder = $this->db->createQueryBuilder();
@@ -295,6 +312,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      *
      * @throws JsonException
      */
+    #[NoDiscard]
     protected function hydrateResource(array $array): ResourceModel
     {
         return $this->hydrator->hydrate(
@@ -312,6 +330,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      *
      * @psalm-suppress MixedAssignment
      */
+    #[NoDiscard]
     protected function decode(array $array): array
     {
         foreach ($this->getJsonFields() as $field) {
@@ -328,6 +347,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     protected function getJsonFields(): iterable
     {
         return [];
@@ -342,6 +362,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     protected function unflatten(array $array): array
     {
         $process = $output = [];
@@ -376,6 +397,7 @@ abstract class AbstractDbalResourceRepository implements ResourceRepository
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     protected function getIdColumn(): string
     {
         $applier = $this->getResourceApplier();

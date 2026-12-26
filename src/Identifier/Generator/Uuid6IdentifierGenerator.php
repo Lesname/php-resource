@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesResource\Identifier\Generator;
 
 use Override;
+use NoDiscard;
 use Random\Engine;
 use Random\Randomizer;
 use Psr\Clock\ClockInterface;
@@ -30,6 +31,7 @@ final class Uuid6IdentifierGenerator implements IdentifierGenerator
      * @throws TooShort
      */
     #[Override]
+    #[NoDiscard]
     public function generate(): Identifier
     {
         $timestamp = (int)$this->clock->now()->format('Uv');
